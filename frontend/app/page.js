@@ -13,7 +13,7 @@ import FunctionsSection from "../components/FunctionsSection";
 import ToursSection from "../components/ToursSection";
 import ClassTeachersSection from "../components/ClassTeachersSection";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000";
 
 export default function HomePage() {
   const fetched = useRef(false);
@@ -72,13 +72,7 @@ export default function HomePage() {
       setDashboardSummary(getData(8, {}));
       setHeadmaster(getData(9, null));
 
-      if (
-        results.some((result) => result.status === "rejected")
-      ) {
-        setError(
-          "Backend unavailable. Showing available UI."
-        );
-      }
+      setError("");
 
       setLoading(false);
     }
